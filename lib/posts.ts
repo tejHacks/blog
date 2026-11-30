@@ -56,8 +56,13 @@ let cache: Post[] | undefined;
 export function allPosts(): Post[] {
   if (cache && process.env.NODE_ENV === 'production') return cache;
   const files = fs.readdirSync(DIR).filter(f => f.endsWith('.md'));
+  // Posts dated in the future are scheduled: hidden from builds until their day
+  // (the daily GitHub Pages rebuild publishes them). `npm run dev` shows everything.
+  const today = new Date().toISOString().slice(0, 10);
+  const showAll = process.env.NODE_ENV !== 'production' || process.env.SHOW_SCHEDULED === '1';
   cache = files
     .map(read)
+    .filter(p => showAll || p.date <= today)
     .sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
   return cache;
 }
