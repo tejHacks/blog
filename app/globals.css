@@ -1,0 +1,84 @@
+:root {
+  --bg: #fbfaf7;
+  --surface: #ffffff;
+  --text: #1c1b19;
+  --muted: #6b675f;
+  --border: #e6e2d9;
+  --accent: #0f766e;
+  --accent-soft: #e3f2ef;
+  --code-bg: #f3f1ec;
+  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif;
+  --serif: 'Iowan Old Style', 'Charter', Georgia, serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121311;
+    --surface: #1a1b19;
+    --text: #e9e7e1;
+    --muted: #9c988f;
+    --border: #2c2d2a;
+    --accent: #5eead4;
+    --accent-soft: #15302c;
+    --code-bg: #1f201e;
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.65 var(--sans); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.wrap { max-width: 720px; margin: 0 auto; padding: 0 16px; }
+.header { display: flex; justify-content: space-between; align-items: center; padding-top: 24px; padding-bottom: 24px; gap: 16px; }
+.brand { font-weight: 700; color: var(--text); letter-spacing: -0.01em; }
+.header nav { display: flex; gap: 18px; font-size: 15px; }
+.header nav a { color: var(--muted); }
+.footer { color: var(--muted); font-size: 14px; padding-top: 48px; padding-bottom: 40px; border-top: 1px solid var(--border); margin-top: 64px; }
+
+.intro { padding: 24px 0 8px; }
+.intro h1 { font: 700 clamp(30px, 6vw, 42px)/1.15 var(--serif); margin: 8px 0; letter-spacing: -0.02em; }
+.intro p { color: var(--muted); margin: 0; font-size: 18px; }
+.back { font-size: 14px; color: var(--muted); }
+
+.chips { list-style: none; padding: 0; margin: 24px 0 8px; display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { display: inline-flex; gap: 6px; align-items: center; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); font-size: 14px; }
+.chip:hover { text-decoration: none; border-color: var(--accent); color: var(--accent); }
+.chip.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.count { font-size: 12px; opacity: 0.7; }
+
+.posts { list-style: none; padding: 0; margin: 16px 0 0; }
+.posts li { border-bottom: 1px solid var(--border); }
+.post-card { display: block; padding: 22px 0; color: inherit; }
+.post-card:hover { text-decoration: none; }
+.post-card:hover h2 { color: var(--accent); }
+.post-card h2 { font: 650 21px/1.3 var(--serif); margin: 0 0 6px; transition: color 0.15s; }
+.post-card p { margin: 0 0 8px; color: var(--muted); font-size: 16px; }
+.meta { color: var(--muted); font-size: 13.5px; }
+
+.post-header { padding: 16px 0 24px; border-bottom: 1px solid var(--border); margin-bottom: 8px; }
+.post-header h1 { font: 700 clamp(28px, 5.5vw, 40px)/1.15 var(--serif); margin: 12px 0; letter-spacing: -0.02em; }
+.lede { font-size: 19px; color: var(--muted); margin: 0 0 12px; }
+
+.prose { font-size: 17.5px; overflow-wrap: break-word; }
+.prose h2 { font: 700 25px/1.3 var(--serif); margin: 44px 0 12px; }
+.prose h3 { font-size: 19px; margin: 32px 0 8px; }
+.prose p, .prose ul, .prose ol { margin: 0 0 18px; }
+.prose li { margin: 4px 0; }
+.prose strong { font-weight: 650; }
+.prose hr { border: 0; border-top: 1px solid var(--border); margin: 32px 0; }
+.prose blockquote { margin: 0 0 18px; padding: 4px 16px; border-left: 3px solid var(--accent); color: var(--muted); }
+.prose em { color: inherit; }
+.prose code { font: 0.86em var(--mono); background: var(--code-bg); padding: 2px 5px; border-radius: 4px; }
+.prose pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; overflow-x: auto; font-size: 14px; line-height: 1.55; margin: 0 0 20px; }
+.prose pre code { background: none; padding: 0; font-size: inherit; }
+.prose table { width: 100%; border-collapse: collapse; margin: 0 0 22px; font-size: 15px; display: block; overflow-x: auto; }
+.prose th, .prose td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.prose th { font-weight: 650; border-bottom-width: 2px; }
+
+.pager { display: flex; justify-content: space-between; gap: 24px; margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--border); font-size: 15px; }
+.pager a { max-width: 48%; }
+.pager a:last-child { text-align: right; }
